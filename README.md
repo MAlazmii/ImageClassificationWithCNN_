@@ -14,14 +14,14 @@ Training is configured for 100 epochs with batches of 128, categorical cross-ent
 
 ![Saved training and validation accuracy and loss curves](assets/training-curves.png)
 
-*Original saved training plot from the committed notebook; not a new run.*
+*Original training plot from the archived notebook.*
 
-| Measure | Saved notebook output |
-| --- | ---: |
-| Test accuracy | 90.84% |
-| Test loss | 0.6774 |
+| Historical evaluation | Test accuracy | Test loss |
+| --- | ---: | ---: |
+| [Saved notebook output](https://github.com/MAlazmii/ImageClassificationWithCNN_/blob/014de21a5c4da6ae72fee4afc95c6ca6afef7d8c/ImageClassificationWithCNN.ipynb) | 90.84% | 0.6774 |
+| [Project report, page 9](Report-ImageClassificationWithCNN%20-%20Google%20Docs.pdf) | 91.30% | 0.6321 |
 
-These are historical outputs stored in the notebook, not a freshly reproduced benchmark. The saved training log stops partway through epoch 5 even though the code requests 100 epochs; it does not establish the exact training history of the evaluated model.
+I cite **90.84%** for the notebook run. Its saved training log stops partway through epoch 5 of 100, so the records cannot explain why the evaluations differ. Both results predate the current code.
 
 ## Open and run
 
