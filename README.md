@@ -4,6 +4,10 @@ A TensorFlow/Keras study of ten-class, 28 × 28 grayscale image classification, 
 
 [Explore the notebook](ImageClassificationWithCNN.ipynb) · [Read the report](Report-ImageClassificationWithCNN%20-%20Google%20Docs.pdf)
 
+## A new ten-epoch evaluation
+
+The [error analysis](evaluation/README.md) covers all 10,000 Fashion-MNIST test images. The final model scored **87.27%**. It identified 858 of the 1,000 shirts but also called 757 other items shirts. The confusion matrix, training history and examples of confident mistakes are available with the [run data](evaluation/ten-epochs.json).
+
 ## Inside the experiment
 
 The notebook builds a compact CNN with two convolutional stages (32 and 64 filters), batch normalization, max pooling, a 128-unit dense layer, and a ten-class softmax output. Inputs are normalized to `[0, 1]`, and 20% of the training data is reserved for validation with a fixed split seed.
@@ -42,11 +46,11 @@ The model now uses the supported `SGD` optimizer and an explicit input layer. No
 
 ```sh
 python -m pip install -r requirements-dev.txt
-python -m pytest --rootdir=. tests
+python -m pytest --rootdir=. tests evaluation
 ```
 
 The validation checks corrupted IDX headers/counts, small valid datasets, preprocessing, and a real model build plus one training batch on synthetic images. The model smoke test uses TensorFlow 2.16.2/Keras 3.15.1 on Python 3.11. It does not reproduce the historical 90.84% accuracy, download the full dataset, or establish generalization performance. The saved figure and report retain the earlier results with that distinction explicit.
 
 ## Automated checks
 
-GitHub Actions runs the validation suite with Python 3.11 on pushes and pull requests. It checks IDX handling and performs one synthetic training batch; it does not download Fashion-MNIST, run the notebook, train for 100 epochs, or reproduce the saved accuracy.
+GitHub Actions runs the validation suite with Python 3.11 on pushes and pull requests. It checks IDX handling, performs one synthetic training batch and verifies the ten-epoch report offline. Full training runs separately.
